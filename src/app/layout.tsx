@@ -45,16 +45,7 @@ export default async function RootLayout({
     <html lang="es">
       <body className={`${spaceGrotesk.variable} ${schibstedGrotesk.variable} font-body antialiased`}>
         {gtmId && <GTMNoScript containerId={gtmId} />}
-        <ConsentDefaults
-          defaults={
-            tracking?.consent_defaults ?? {
-              analytics_storage: "denied",
-              ad_storage: "denied",
-              ad_user_data: "denied",
-              ad_personalization: "denied",
-            }
-          }
-        />
+        <ConsentDefaults />
         {gtmId && <GTMScript containerId={gtmId} />}
         {(ga4DirectId || adsDirectId) && <GtagScript ga4Id={ga4DirectId} adsId={adsDirectId} />}
         {metaDirectId && <MetaPixelScript pixelId={metaDirectId} />}

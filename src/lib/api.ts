@@ -35,12 +35,6 @@ export interface TrackingConfig {
     conversion_label: string | null;
     via_gtm: boolean;
   };
-  consent_defaults: {
-    analytics_storage: "granted" | "denied";
-    ad_storage: "granted" | "denied";
-    ad_user_data: "granted" | "denied";
-    ad_personalization: "granted" | "denied";
-  };
 }
 
 export interface Site {
