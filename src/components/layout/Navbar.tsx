@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { Search, Menu, X, ChevronDown } from 'lucide-react';
 import Logo from '@/components/brand/Logo';
-import type { MenuLink } from '@/lib/api';
+import type { MediaItem, MenuLink } from '@/lib/api';
 
 // El menú es administrable desde el CMS (recurso "Menú de navegación").
 // El ítem "Soluciones" muestra además un dropdown con los interiores
@@ -12,9 +12,11 @@ import type { MenuLink } from '@/lib/api';
 export default function Navbar({
   menu,
   solutionsMenu = [],
+  logo,
 }: {
   menu: MenuLink[];
   solutionsMenu?: MenuLink[];
+  logo?: MediaItem | null;
 }) {
   const [open, setOpen] = useState(false);
   const [solutionsOpen, setSolutionsOpen] = useState(false);
@@ -41,7 +43,7 @@ export default function Navbar({
     <nav className="fixed w-full z-50 bg-primary/95 backdrop-blur-sm border-b border-white/10 py-4">
       <div className="max-w-7xl mx-auto px-6 flex justify-between items-center">
         <Link href="/" aria-label="Pailex — Inicio" onClick={() => setOpen(false)}>
-          <Logo variant="onDark" markClassName="h-7 w-auto" textClassName="text-xl" />
+          <Logo variant="onDark" markClassName="h-7 w-auto" textClassName="text-xl" customSrc={logo?.url} customAlt={logo?.alt} />
         </Link>
 
         {/* Menú de escritorio */}

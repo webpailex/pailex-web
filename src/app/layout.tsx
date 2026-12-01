@@ -49,9 +49,9 @@ export default async function RootLayout({
         {gtmId && <GTMScript containerId={gtmId} />}
         {(ga4DirectId || adsDirectId) && <GtagScript ga4Id={ga4DirectId} adsId={adsDirectId} />}
         {metaDirectId && <MetaPixelScript pixelId={metaDirectId} />}
-        <Navbar menu={site.menu} solutionsMenu={site.solutions_menu ?? []} />
+        <Navbar menu={site.menu} solutionsMenu={site.solutions_menu ?? []} logo={site.logos?.header} />
         <main>{children}</main>
-        <Footer settings={site.settings} />
+        <Footer settings={site.settings} logo={site.logos?.footer} />
         <WhatsAppBubble phone={site.settings.phone_2} />
       </body>
     </html>

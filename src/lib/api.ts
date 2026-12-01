@@ -44,6 +44,8 @@ export interface Site {
   solutions_menu: MenuLink[];
   /** Ausente si el backend desplegado todavía no incluye esta sección. */
   tracking?: TrackingConfig;
+  /** Logos subidos desde el gestor; null/ausente = se usa el logo por defecto del sitio. */
+  logos?: { header: MediaItem | null; footer: MediaItem | null };
 }
 
 /** Colores de tarjeta permitidos en todo el sitio. */
@@ -125,6 +127,8 @@ export interface SolutionDetail {
   status: "draft" | "published";
   seo: PageSeo;
   banner: {
+    /** Texto pequeño sobre el título; ausente/vacío = "Soluciones Pailex". */
+    eyebrow?: string | null;
     title: string;
     description: string | null;
     media_type: "image" | "video";

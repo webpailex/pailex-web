@@ -126,7 +126,7 @@ export default async function SolutionPage({ params }: Props) {
 
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 pb-16 pt-40">
           <p className="anim-fade-up anim-delay-1 text-accent font-title text-xs md:text-sm uppercase tracking-[0.25em] mb-4">
-            Soluciones Pailex
+            {banner.eyebrow || "Soluciones Pailex"}
           </p>
           <h1 className="anim-fade-up anim-delay-2 text-white font-title text-5xl md:text-7xl font-bold uppercase tracking-tight">
             {banner.title}

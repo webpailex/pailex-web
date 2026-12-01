@@ -8,6 +8,7 @@ import FacebookIcon from '@/components/icons/FacebookIcon';
 import LinkedinIcon from '@/components/icons/LinkedinIcon';
 import YoutubeIcon from '@/components/icons/YoutubeIcon';
 import { trackWhatsappClick, trackPhoneClick, trackEmailClick } from '@/lib/tracking';
+import type { MediaItem } from '@/lib/api';
 
 // Convierte "+52 828 289 7071" en "tel:+528282897071"
 const telHref = (phone?: string) => `tel:${(phone ?? '').replace(/[^\d+]/g, '')}`;
@@ -15,7 +16,13 @@ const telHref = (phone?: string) => `tel:${(phone ?? '').replace(/[^\d+]/g, '')}
 // Convierte "+52 828 289 7071" en "https://wa.me/528282897071"
 const whatsappHref = (phone?: string) => `https://wa.me/${(phone ?? '').replace(/[^\d]/g, '')}`;
 
-export default function Footer({ settings }: { settings: Record<string, string> }) {
+export default function Footer({
+  settings,
+  logo,
+}: {
+  settings: Record<string, string>;
+  logo?: MediaItem | null;
+}) {
   const socials = [
     { url: settings.instagram_url, Icon: InstagramIcon, label: 'Instagram' },
     { url: settings.facebook_url, Icon: FacebookIcon, label: 'Facebook' },
@@ -28,7 +35,7 @@ export default function Footer({ settings }: { settings: Record<string, string> 
       <div className="max-w-7xl mx-auto px-6 grid md:grid-cols-2 lg:grid-cols-4 gap-x-12 gap-y-10">
         {/* Marca (col. 1, fila 1) */}
         <div className="space-y-6 lg:col-start-1 lg:row-start-1">
-          <Logo variant="onDark" markClassName="h-9 w-auto" textClassName="text-2xl" />
+          <Logo variant="onDark" markClassName="h-9 w-auto" textClassName="text-2xl" customSrc={logo?.url} customAlt={logo?.alt} />
           <p className="text-white/60 text-sm leading-relaxed">
             {settings.footer_description}
           </p>
